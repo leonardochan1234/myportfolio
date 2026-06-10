@@ -1,0 +1,335 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>C++ Enterprise Inventory Management System | Graduate Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-tertiary-fixed-variant": "#004c69",
+                "tertiary-fixed-dim": "#7bd0ff",
+                "surface-container-high": "#e6e8ea",
+                "primary-container": "#131b2e",
+                "tertiary-fixed": "#c4e7ff",
+                "tertiary-container": "#001e2c",
+                "primary-fixed": "#dae2fd",
+                "on-primary-fixed-variant": "#3f465c",
+                "secondary-fixed-dim": "#6bd8cb",
+                "error": "#ba1a1a",
+                "primary": "#000000",
+                "inverse-primary": "#bec6e0",
+                "error-container": "#ffdad6",
+                "outline-variant": "#c6c6cd",
+                "primary-fixed-dim": "#bec6e0",
+                "on-secondary-fixed": "#00201d",
+                "outline": "#76777d",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#001e2c",
+                "on-primary": "#ffffff",
+                "secondary-container": "#86f2e4",
+                "on-primary-container": "#7c839b",
+                "on-tertiary-container": "#008ebf",
+                "tertiary": "#000000",
+                "surface-dim": "#d8dadc",
+                "background": "#f7f9fb",
+                "surface": "#f7f9fb",
+                "secondary-fixed": "#89f5e7",
+                "on-tertiary": "#ffffff",
+                "on-surface": "#191c1e",
+                "on-secondary-container": "#006f66",
+                "surface-container-highest": "#e0e3e5",
+                "surface-variant": "#e0e3e5",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed": "#131b2e",
+                "on-secondary-fixed-variant": "#005049",
+                "on-error": "#ffffff",
+                "surface-tint": "#565e74",
+                "surface-container-low": "#f2f4f6",
+                "surface-bright": "#f7f9fb",
+                "on-surface-variant": "#45464d",
+                "inverse-on-surface": "#eff1f3",
+                "on-background": "#191c1e",
+                "secondary": "#006a61",
+                "surface-container": "#eceef0",
+                "on-error-container": "#93000a",
+                "inverse-surface": "#2d3133"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "section-gap": "120px",
+                "container-max": "1200px",
+                "margin-mobile": "20px",
+                "margin-desktop": "64px",
+                "gutter": "24px",
+                "base": "8px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "display": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "display": [
+                        "48px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .soft-shadow {
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.04);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+        .img-hover-scale {
+            transition: transform 0.5s ease;
+        }
+        .card-hover:hover .img-hover-scale {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm glass-nav border-b border-outline-variant/30">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto md:px-margin-desktop px-margin-mobile">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight" href="index.html">Chan Kar Wai</a>
+<ul class="hidden md:flex space-x-8 items-center">
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:opacity-80 duration-300" href="index.html">Home</a></li>
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:opacity-80 duration-300" href="about.html">About</a></li>
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:opacity-80 duration-300" href="academic.html">Academic</a></li>
+<li class=""><a class="font-label-md text-label-md text-secondary border-b-2 border-secondary pb-1 active:scale-95 transition-transform" href="technical.html">Projects</a></li>
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors hover:opacity-80 duration-300" href="contact.html">Contact</a></li>
+</ul>
+<button class="hidden md:inline-flex items-center justify-center px-6 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-full hover:bg-secondary transition-colors duration-300 active:scale-95 shadow-sm" onclick="window.location.href='detail.html'">
+                Resume
+            </button>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined" style="font-size: 28px;">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-[100px] pb-section-gap">
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-12 mb-section-gap">
+<div class="flex flex-col items-start gap-6 max-w-3xl">
+<div class="inline-flex items-center px-3 py-1 bg-surface-container-low text-secondary border border-secondary/20 rounded-full">
+<span class="font-label-md text-label-md uppercase tracking-wider">SOFTWARE ENGINEERING</span>
+</div>
+<h1 class="font-display text-display text-primary leading-tight">C++ Enterprise Inventory Management System</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                    A robust console-based application leveraging object-oriented design, dynamic memory management, and complex SQL aggregation to digitize and analyze retail inventory.
+                </p>
+</div>
+<div class="mt-16 w-full rounded-xl overflow-hidden soft-shadow bg-surface-container-lowest border border-outline-variant/30 h-[500px] relative">
+<img alt="C++ IDE Environment" class="w-full h-full object-cover" data-alt="A macro shot of a sleek, dark-themed code editor displayed on a high-resolution monitor. Glowing monospaced C++ code in vibrant cyan, pale yellow, and soft green syntax highlighting is clearly visible against a deep charcoal background. The lighting is moody and cinematic, focusing sharply on the code structure while blurring the edges of the screen. The overall aesthetic is highly technical, modern, and professional, reflecting serious software engineering in a corporate environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn6wyQQxNDWu17piB7Aw1rn5fZNVBTrfovv-7XRThMLCqzuj9bJpk3qy6fTvA9EdjeQr6CjWSVfkBlTR3TgvMoraPPu_4XO9RwBQxIFNKZzZGcVFwjB5M8tG3PSwsToFDI1Qe2_uutBYSmWVVHJXGXnjKVTQCqCBxUftCHDW9H60lq2_zmwPQYquftPaoPf21g1_-F8dPRw4MmwAndU4qCLgbniAQHTnWM7faZxSuzgqNNtOFlEkkLYrICDMIZLSzYDTPa3V2QoGiHZ3E">
+</div>
+</section>
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl p-8 soft-shadow border border-outline-variant/20 flex flex-col gap-4 hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary" style="font-size: 32px;">calendar_month</span>
+<h3 class="font-headline-md text-headline-md text-primary">Timeline</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Oct 2025 – Jan 2026</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 soft-shadow border border-outline-variant/20 flex flex-col gap-4 hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary" style="font-size: 32px;">person</span>
+<h3 class="font-headline-md text-headline-md text-primary">My Role</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Backend Software Engineer</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 soft-shadow border border-outline-variant/20 flex flex-col gap-4 hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary" style="font-size: 32px;">code_blocks</span>
+<h3 class="font-headline-md text-headline-md text-primary">Tech Stack</h3>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full">C++</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full">MySQL</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full">Visual Studio</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full">OOP</span>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="flex flex-col gap-6">
+<h2 class="font-headline-lg text-headline-lg text-primary">The Challenge</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Small to medium electronic retail enterprises traditionally rely on manual stock tracking, leading to critical inefficiencies such as real-time stockouts, overstocking, and a severe vulnerability to human data-entry errors.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Furthermore, raw manual data fails to provide automated business intelligence. Without a centralized database, managers cannot dynamically track total inventory value, analyze potential profit margins across specific product categories, or receive immediate alerts when high-demand items fall below critical thresholds.
+                    </p>
+</div>
+<div class="rounded-xl overflow-hidden soft-shadow bg-surface-container-lowest border border-outline-variant/20 h-[400px] flex flex-col justify-center items-center p-8 relative group card-hover">
+<img alt="Data Chaos Visualization" class="absolute inset-0 w-full h-full object-cover opacity-80 img-hover-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_5rTOLDvEeLriHYNZzf3B1ipRsWZeHJnGNaZBKuAfbistKQ5HoS6rNWCq5GFe7FL8NFEDUnQnM46YdIDSnJs0Q-2FE_GBx4QcCQCLQh4Tru_FjurZfd2h9EgRSc_1BY4KslYV_2wMvWRfRO1bIN94OrNvzbtusXt7yojdINl2-kBOurZcLN3SCMtccRAub6rSMj5gERv9-CIa8Lybdeix-DQc1Yr5q2FgdEyidg33U4psc_ZqOXhkMbVxKWftCuuB92lxRUaJf-tG">
+<div class="absolute inset-0 bg-gradient-to-t from-surface/90 to-transparent"></div>
+</div>
+</div>
+</section>
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap bg-surface-container-lowest py-20 rounded-2xl soft-shadow border border-outline-variant/20">
+<div class="px-8 md:px-16 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="order-2 lg:order-1 rounded-xl overflow-hidden border border-outline-variant/20 h-[450px] relative group card-hover bg-surface-container-low soft-shadow">
+<img alt="Database Architecture" class="absolute inset-0 w-full h-full object-cover opacity-90 img-hover-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9g7uj9BfuoicnhcYTj0SvBd7PXIX5cQbcnfhmMmbseE1TnE2ID59OYFhff9j520uCoKaCMTMsozGxpcGzYbz4EWcy3cJ421uDtI0LTw-PlZ9Dbpqj34O2oorTisjhMAog5vbNBZ30eJZ-jVpveZ9jN13r18Rzf0YDjF1MEgvXfTPiNCAJCDMeeNkMz4IxIu4AtYVeuWcvUm2Sp1SX9fPGMVuRDOWT5lhpU9OlB8zjuK8VExbkNLYBsFgHvlH98MG9d8HL458qJflN09M">
+</div>
+<div class="flex flex-col gap-6 order-1 lg:order-2">
+<h2 class="font-headline-lg text-headline-lg text-primary">The Solution</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        I engineered a centralized, console-based inventory management system using C++ and strict Object-Oriented Programming (OOP) principles. The architecture integrates a MySQL database, utilizing manual pointer management for the database connections to prevent memory leaks, alongside robust try-catch error handling to ensure persistent data integrity.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        The system fully supports CRUDS (Create, Read, Update, Delete, Search) operations for product lifecycles and stock adjustments. To provide actionable business intelligence, I implemented complex SQL queries—utilizing JOINs, GROUP BY clauses, and Subqueries—to automatically aggregate category sales data, calculate profit margins, and trigger low-stock alerts for units dropping below threshold levels.
+                    </p>
+<ul class="space-y-4 mt-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Object-Oriented Architecture (C++)</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Centralized MySQL Database Integration</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Complex SQL Aggregation & Financial Reporting</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-12 text-center">Multimedia Demos</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden soft-shadow h-[450px] flex flex-col border border-outline-variant/20 hover:shadow-md transition-shadow">
+<div class="bg-surface-container px-4 py-2 flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-red-500"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+<div class="w-3 h-3 rounded-full bg-green-500"></div>
+<span class="font-label-md text-label-md text-on-surface-variant ml-4">Terminal Analytics Execution</span>
+</div>
+<div class="relative h-full overflow-hidden group card-hover">
+<img alt="Terminal Analytics Execution" class="absolute inset-0 w-full h-full object-cover img-hover-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFnT4J6EdsfGslpEc-r2dsayx83cWapQMWuEFWYGrky3Es8QVWDMS81_qiPWThQw-BdimHMIXBCDi4IAcDOETAdiFdKKPqUs4QDK3BQTvf_pPhiSXEMBQFqQ0e-g_Mf0s7qC0z5SObYbMclcWI-oH1Gd9u2r5RIi1fvkUVp6tVz0TdQ4xngfuPjRv-NYTs5H0pqGBtWhSdA8GurVZbQMfPJ2gltL8T2U4qKTEyY1uGWKqFwWC0W8__fWMVOON5jcXADaHRroSiPU8d3j8">
+<div class="absolute inset-0 bg-gradient-to-t from-surface/90 via-surface/40 to-transparent flex flex-col justify-end p-6">
+<span class="font-headline-md text-headline-md text-primary mb-2">Terminal Analytics Execution</span>
+<p class="font-body-md text-body-md text-on-surface">Console UI demonstrating the Category Sales Analysis report, featuring automated profit margin calculations and subquery evaluations.</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden soft-shadow h-[450px] flex flex-col border border-outline-variant/20 hover:shadow-md transition-shadow">
+<div class="bg-surface-container px-4 py-2 flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-red-500"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+<div class="w-3 h-3 rounded-full bg-green-500"></div>
+<span class="font-label-md text-label-md text-on-surface-variant ml-4">Database Connection Architecture</span>
+</div>
+<div class="relative h-full overflow-hidden group card-hover">
+<img alt="Database Connection Architecture" class="absolute inset-0 w-full h-full object-cover img-hover-scale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzlOxSo6r24fXSaDYUk3Rx5kmI6YXDDb0S7Efcq0erxufHg993xaK95ZYl4qmeqaQEvEZCOthS10aXuxM6ztLakPLBOMAuXfLXMWan473qFASaasrA0O2l_klxQ7712y0lKuMReklrJrKqHijqhq0oopVsUqOVHLG8bjhfkp_hDoEewXre2XpbzTwhZ8M2uSV8jhiyZeJd5ajFiAP-PquEo1yodk4INIuGw4946AhpnwFI3F5CmH7j5aP7WtWuYfHHyTwHzD3QopnQ">
+<div class="absolute inset-0 bg-gradient-to-t from-surface/90 via-surface/40 to-transparent flex flex-col justify-end p-6">
+<span class="font-headline-md text-headline-md text-primary mb-2">Database Connection Architecture</span>
+<p class="font-body-md text-body-md text-on-surface">C++ implementation of the DBConnection class, showcasing dynamic pointer allocation and SQL exception handling.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full py-section-gap bg-surface border-t border-outline-variant/30">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop max-w-container-max mx-auto gap-8">
+<div class="font-headline-md text-headline-md text-primary font-bold">Chan Kar Wai</div>
+<ul class="flex flex-wrap justify-center gap-8">
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="https://www.linkedin.com/in/leonardo-chan-475402231" target="_blank">LinkedIn</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="https://github.com/leonardochan1234" target="_blank">GitHub</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="contact.html">Email</a></li>
+<li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="#">Privacy Policy</a></li>
+</ul>
+<div class="font-body-md text-body-md text-on-surface-variant">
+                © 2024 Graduate Portfolio. Built with precision.
+            </div>
+</div>
+</footer>
+</body></html>

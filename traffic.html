@@ -1,0 +1,215 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Malaysian Traffic Sign Recognition - Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed": "#89f5e7",
+                        "secondary-container": "#86f2e4",
+                        "outline": "#76777d",
+                        "primary-fixed": "#dae2fd",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-container": "#008ebf",
+                        "primary": "#000000",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#001e2c",
+                        "outline-variant": "#c6c6cd",
+                        "primary-container": "#131b2e",
+                        "on-secondary-fixed-variant": "#005049",
+                        "on-secondary-container": "#006f66",
+                        "surface-tint": "#565e74",
+                        "on-primary-container": "#7c839b",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "secondary": "#006a61",
+                        "surface-dim": "#d8dadc",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed": "#c4e7ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#00201d",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "on-background": "#191c1e",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed": "#131b2e",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "background": "#f7f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1200px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .soft-shadow {
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-secondary/20">
+<nav class="bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md fixed top-0 w-full z-50 shadow-sm border-none">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary hover:opacity-80 transition-colors" href="index.html"><span style="background-color: rgb(247, 249, 251);" class="">Chan Kar Wai</span></a>
+<ul class="hidden md:flex gap-8 items-center">
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="index.html">Home</a></li>
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="about.html">About</a></li>
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="academic.html">Academic</a></li>
+<li class=""><a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed pb-1" href="technical.html">Projects</a></li>
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="contact.html">Contact</a></li>
+</ul>
+<button class="font-label-md text-label-md bg-primary text-on-primary px-6 py-2 rounded-full hover:bg-secondary transition-colors duration-300 active:scale-95" onclick="window.location.href='detail.html'">Resume</button>
+</div>
+</nav>
+<main class="pt-[140px] pb-section-gap max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<section class="mb-section-gap flex flex-col items-center text-center">
+<span class="inline-block bg-[#F0FDFA] text-[#006f66] font-label-md text-label-md px-4 py-1.5 rounded-full mb-8 border border-[#ccfbf1]">COMPUTER VISION & MACHINE LEARNING</span>
+<h1 class="font-display text-display text-primary mb-6 max-w-4xl">Malaysian Traffic Sign Recognition System</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mx-auto mb-12">A multi-algorithm benchmarking project evaluating CNN, SVM, and Random Forest architectures to classify 66 unique local traffic sign classes under volatile environmental conditions.</p>
+<div class="w-full h-[500px] bg-surface-container-highest rounded-xl overflow-hidden soft-shadow relative group">
+<img alt="Traffic sign detection visualization" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A high-fidelity digital visualization of a computer vision algorithm processing a complex urban street scene. The image displays bounding boxes in vibrant teal identifying various traffic signs against a slightly desaturated, minimalist background. The lighting is bright and even, mimicking a pristine light-mode interface. The overall aesthetic conveys technical precision, modern corporate minimalism, and advanced AI capabilities within a clean, uncluttered visual space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_oKiPDmSwq-2UwLm8AR6bkUmjcuSZCaG9HZU9yFlnfLlsVPGELH7SvAgJJltUZ_OBQWTKovjc6TlEhbKwLMFUjVANn9yghYqG29T2esz2w1sNszuqOIimaZ7fjp8Xm98kucL0l1DadRR4Zg71kHGUhG7ZHcmW6xeOiQF8qmu-3B3LLEQth3_eGxHWLexFYFT_OyeZzxPPsXDmKZPTRKsGkXnh3X04rcQD4LbRvSnkgK_YXRDVxnqmPdehq9mi65M5wgf29vmeFz8108k">
+</div>
+</section>
+<section class="mb-section-gap grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl p-8 soft-shadow border border-surface-variant/50">
+<div class="flex items-center gap-3 mb-4 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Timeline</h3>
+</div>
+<p class="font-body-lg text-body-lg text-primary">Oct 2025 – Dec 2025</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 soft-shadow border border-surface-variant/50">
+<div class="flex items-center gap-3 mb-4 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">My Role</h3>
+</div>
+<p class="font-body-lg text-body-lg text-primary">Machine Learning Engineer</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 soft-shadow border border-surface-variant/50">
+<div class="flex items-center gap-3 mb-4 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">code</span>
+<h3 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Tech Stack</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-[#F0FDFA] text-[#006f66] font-label-md text-label-md px-3 py-1 rounded-md">Python</span>
+<span class="bg-[#F0FDFA] text-[#006f66] font-label-md text-label-md px-3 py-1 rounded-md">OpenCV</span>
+<span class="bg-[#F0FDFA] text-[#006f66] font-label-md text-label-md px-3 py-1 rounded-md">PyTorch</span>
+<span class="bg-[#F0FDFA] text-[#006f66] font-label-md text-label-md px-3 py-1 rounded-md">Scikit-Learn</span>
+</div>
+</div>
+</section>
+<section class="mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">The Challenge</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        Real-world autonomous driving applications in Malaysia face severe localized constraints, including faded paint on legacy signs, varying mounting heights, and low-visibility conditions during heavy tropical downpours or night driving.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-4">
+                        From a data perspective, the initial dataset of 1,443 raw images suffered from extreme class imbalance across its 66 categories. Training an AI on this skewed distribution would cause heavy model bias toward common signs, making classification highly unreliable for rare, critical safety signs.
+                    </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-4 soft-shadow border border-surface-variant/50 h-[400px]">
+<img alt="Class Imbalance Visualization" class="w-full h-full object-cover rounded-lg" data-alt="A high-tech analytical data visualization depicting severe class imbalance. A conceptual bar chart with one massive, glowing cyan spike next to many much shorter, faded bars. Abstract digital data background, professional technical aesthetic, clean lines, high-contrast light mode style, mint-green and slate accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKMbFLI0l0qozFFbXgURRWp8WSzsj7QVcJ5fv1B2db9m67A5sUddmHD5ON9q9Hkgx4ZPzhKm4yzuHd8Ii-TCx7P_xF-DW9Qf5D6fpY-AfZgUO7lGE2i4huYac9m3zb6SdYdxgL_w9GzGRLJ4jWSpJBGe3thAGsi43y8pd-IlcYr2b3e84f1rdLBTuhX5PVqbmMOoHa1-f0yrHUqFiUBMAe3AE8uGERTZaYmhiMszqaand7tPZOaTtZoxCfgFiayRoXrC3Nh0GzCmMnrqs">
+</div>
+</div>
+</section>
+<section class="mb-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center flex-col-reverse md:flex-row-reverse">
+<div class="order-1 md:order-2">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">The Solution</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-6">
+                        I developed an end-to-end computer vision pipeline to benchmark traditional machine learning against deep learning. To resolve the class imbalance, I implemented data augmentation (geometric rotations and brightness tuning) to expand the dataset to 11,718 balanced samples (189 images per class). Images were downscaled to 64x64, grayscaled, and normalized to a 0.0–1.0 pixel range.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        For traditional ML models (SVM and Random Forest), I extracted Histogram of Oriented Gradients (HOG) features to reduce complexity down to a 1,764-attribute structural signature. When put to the test, the traditional SVM with a linear kernel achieved the highest performance, yielding a near-perfect classification accuracy of 99.74%, outperforming both the Random Forest (99.32%) and the deep learning CNN (97.53%).
+                    </p>
+</div>
+<div class="order-2 md:order-1 bg-surface-container-lowest rounded-xl p-8 soft-shadow border border-surface-variant/50 h-[400px] flex items-center justify-center">
+<img alt="HOG Feature Extraction" class="w-full h-full object-cover rounded-lg opacity-90" data-alt="A high-tech computer vision visualization showing feature extraction. A Malaysian traffic sign with digital bounding boxes and a glowing HOG (Histogram of Oriented Gradients) wireframe skeleton overlay. Machine learning dashboard elements, clean technical aesthetic, mint-green and slate accents, professional studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCBbYFUji9vmY7AOzvFv_ng01AGmQ97u8qbrtMNa7G2EwrmQk-r8YVAuh9YKa3mR7GwDufxL9eaTsFMkDJOEOMxAoHFkPR-a271lIIzjmrujTfz37wQJk1PM0zD3N5tqZcJ3w9I4e9eqmYoGGMJ-6SfGFZkqOw3kBJVhXkJ-T3NLxxvxQHkivTrTik1g8nfMwIR1Q0FQ3mBNpfhJOdW48P-Ct6tN1HQvWlXJRM5y-WWCpY0CheLeAQoTtzkpMK3qgV9LeYZTC-WbdTDw0">
+</div>
+</div>
+</section>
+<section class="mb-section-gap">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-10 text-center">Multimedia Demos</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl p-8 soft-shadow border border-surface-variant/50">
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Performance Metrics & ROC Curves</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Benchmarking dashboard illustrating near-perfect Area Under the Curve (AUC) scores and a comparative matrix of Precision, Recall, and F1-Scores.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-8 soft-shadow border border-surface-variant/50">
+<h3 class="font-headline-md text-headline-md text-primary mb-4">Confusion Matrix Analysis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Detailed true-vs-predicted label plots proving zero cross-class confusion between highly similar geometric shapes.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline w-full py-section-gap">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto gap-8 md:gap-0">
+<a class="font-headline-md text-headline-md text-primary dark:text-inverse-primary hover:opacity-80 transition-colors" href="index.html">Chan Kar Wai</a>
+<div class="flex gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="https://www.linkedin.com/in/leonardo-chan-475402231" target="_blank">LinkedIn</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="https://github.com/leonardochan1234" target="_blank">GitHub</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="contact.html">Email</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="#">Privacy Policy</a>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant">© 2024 Graduate Portfolio. Built with precision.</p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Contact &amp; Resume - Portfolio.v1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#7c839b",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary-fixed": "#89f5e7",
+                    "surface-variant": "#e0e3e5",
+                    "surface": "#f7f9fb",
+                    "secondary-fixed-dim": "#6bd8cb",
+                    "inverse-primary": "#bec6e0",
+                    "tertiary-fixed-dim": "#7bd0ff",
+                    "secondary-container": "#86f2e4",
+                    "on-secondary-container": "#006f66",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-container": "#008ebf",
+                    "on-tertiary-fixed": "#001e2c",
+                    "tertiary": "#000000",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#2d3133",
+                    "primary": "#000000",
+                    "on-background": "#191c1e",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-fixed-variant": "#004c69",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "background": "#f7f9fb",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary-fixed-variant": "#005049",
+                    "surface-container": "#eceef0",
+                    "error": "#ba1a1a",
+                    "primary-container": "#131b2e",
+                    "surface-tint": "#565e74",
+                    "on-primary-fixed": "#131b2e",
+                    "outline": "#76777d",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#00201d",
+                    "on-primary": "#ffffff",
+                    "secondary": "#006a61",
+                    "tertiary-fixed": "#c4e7ff",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#001e2c",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-surface": "#191c1e",
+                    "primary-fixed": "#dae2fd",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f2f4f6",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#45464d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "section-gap": "120px",
+                    "base": "8px",
+                    "container-max": "1200px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "display": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+        },
+        }
+      }
+    </script>
+<style>
+        .shadow-ambient {
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.04);
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-bottom-color: #006a61 !important;
+            box-shadow: 0 1px 0 0 #006a61 !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased pt-24">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="index.html">Chan Kar Wai</a>
+</div>
+<div class="hidden md:flex space-x-8">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="index.html">Home</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="about.html">About</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="academic.html">Academic</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors font-label-md text-label-md" href="technical.html">Projects</a>
+<a class="text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed pb-1 font-label-md text-label-md" href="contact.html">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-DEFAULT font-label-md text-label-md hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform hidden md:block" onclick="window.location.href='detail.html'">
+                Resume
+            </button>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<div class="text-center mb-16">
+<h1 class="font-display text-display text-primary mb-4">Let's Connect</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto"></p><p class="MsoNormal"><b>Have any questions? Fill out the form and I’ll get you a
+response soon!</b></p>
+
+<p class="MsoNormal">Feel free to ask / inquire about anything (school, football, internships, music, etc). Hoping to be a resource and be of help in
+your journey in any way possible.</p>
+
+<p class="MsoNormal">Similarly, please use this form or email directly me.</p>
+
+<p class="MsoNormal">leonardochan1234@gmail.com</p><p class=""></p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Contact Form -->
+<div class="md:col-span-7 bg-surface-container-lowest p-8 rounded-lg shadow-ambient">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Send a Message</h2>
+<form class="space-y-6" action="https://formspree.io/f/leonardochan1234@gmail.com" method="POST">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="name">Full Name</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 px-0 text-on-surface font-body-md" id="name" placeholder="Jane Doe" type="text" name="name">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="email">Email Address</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 px-0 text-on-surface font-body-md" id="email" placeholder="jane@example.com" type="email" name="email">
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="subject">Subject</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 px-0 text-on-surface font-body-md" id="subject" placeholder="Opportunity / Collaboration" type="text" name="subject">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2" for="message">Message</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant py-2 focus:ring-0 px-0 text-on-surface font-body-md resize-none" id="message" placeholder="Hello..." rows="4" name="message"></textarea>
+</div>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-DEFAULT font-label-md text-label-md hover:bg-secondary transition-colors duration-300 w-full md:w-auto mt-4 flex items-center justify-center gap-2" type="submit">
+                        Send Message
+                        <span class="material-symbols-outlined" style="font-size: 18px;">send</span>
+</button>
+</form>
+</div>
+<!-- Resume & Socials -->
+<div class="md:col-span-5 space-y-8">
+<!-- Resume Card -->
+<div class="bg-surface-container-lowest p-8 rounded-lg shadow-ambient h-auto flex flex-col items-center justify-center text-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="w-32 h-40 bg-surface-container border border-outline-variant rounded mb-6 relative shadow-sm overflow-hidden flex items-center justify-center"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCioS7um8N0MgVqt_IScenBnvoj1FNlU7j8iJYxv9ugJjCj_JWLjj6Kaed6yAIkuXwRSeh6wTW1RtOa-HIb69aeZ-rYsi9FL5RJoGaEQRQuhJUMrmKQtZ3Uy7xFyRQMvNY2DjNdRiXGhPVL3ltsIF8ILxKrRZkveJndwZwEKoFtPUKalSh4onhU3HLcZaA2pQ3ZJ3aP4YSyr6iIyVKWfsuyioAyidZH5jP24zoEFRMi0cC5JZ_KOy5m8v6ohap6QGscAH2zer51sEgWLmI" alt="PDF Document Icon" class="w-full h-full object-contain"></div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Resume</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Detailed overview of my academic background, technical skills, and project experience.</p>
+<a href="https://drive.google.com/file/d/1DucqNHbCDgV4EHwQE5nM3Grb1KYj_j3P/view?usp=sharing" target="_blank" class="bg-secondary text-on-secondary px-6 py-3 rounded-DEFAULT font-label-md text-label-md hover:bg-primary transition-colors duration-300 w-full flex items-center justify-center gap-2 relative z-10">
+<span class="material-symbols-outlined" style="font-size: 20px;">download</span>
+                        Download Resume (PDF)
+                    </a>
+</div>
+<!-- Social Links -->
+<div class="bg-surface-container-lowest p-8 rounded-lg shadow-ambient">
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Connect Online</h3>
+<div class="space-y-4">
+<a class="flex items-center gap-4 p-4 rounded-DEFAULT border border-outline-variant hover:border-secondary hover:bg-surface-container-low transition-all duration-300 group" href="https://www.linkedin.com/in/leonardo-chan-475402231" target="_blank">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:text-secondary group-hover:bg-secondary-fixed/20 transition-colors">
+<span class="material-symbols-outlined">link</span>
+</div>
+<div class="flex-1">
+<div class="font-label-md text-label-md text-primary group-hover:text-secondary transition-colors">LinkedIn</div>
+<div class="font-body-md text-sm text-on-surface-variant">Professional Network</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors">arrow_forward</span>
+</a>
+<a class="flex items-center gap-4 p-4 rounded-DEFAULT border border-outline-variant hover:border-secondary hover:bg-surface-container-low transition-all duration-300 group" href="https://github.com/leonardochan1234" target="_blank">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary group-hover:text-secondary group-hover:bg-secondary-fixed/20 transition-colors">
+<span class="material-symbols-outlined">code</span>
+</div>
+<div class="flex-1">
+<div class="font-label-md text-label-md text-primary group-hover:text-secondary transition-colors">GitHub</div>
+<div class="font-body-md text-sm text-on-surface-variant">Code Repositories</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-gap bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-6 md:space-y-0">
+<a class="font-headline-md text-headline-md text-primary dark:text-inverse-primary opacity-100 hover:opacity-70 transition-opacity" href="index.html">Chan Kar Wai</a>
+<div class="flex space-x-6">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="https://www.linkedin.com/in/leonardo-chan-475402231" target="_blank">LinkedIn</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="https://github.com/leonardochan1234" target="_blank">GitHub</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="contact.html">Email</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface">
+                © 2024 Graduate Portfolio. Built with precision.
+            </div>
+</div>
+</footer>
+</body></html>

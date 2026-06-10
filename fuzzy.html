@@ -1,0 +1,286 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Case Study: Multi-Agent Stock Trading System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#6bd8cb",
+                      "inverse-on-surface": "#eff1f3",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary-fixed": "#001e2c",
+                      "on-surface-variant": "#45464d",
+                      "secondary-fixed": "#89f5e7",
+                      "secondary-container": "#86f2e4",
+                      "outline": "#76777d",
+                      "primary-fixed": "#dae2fd",
+                      "surface-container": "#eceef0",
+                      "on-tertiary-container": "#008ebf",
+                      "primary": "#000000",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container-low": "#f2f4f6",
+                      "on-surface": "#191c1e",
+                      "surface-container-high": "#e6e8ea",
+                      "on-error": "#ffffff",
+                      "tertiary-container": "#001e2c",
+                      "outline-variant": "#c6c6cd",
+                      "primary-container": "#131b2e",
+                      "on-secondary-fixed-variant": "#005049",
+                      "on-secondary-container": "#006f66",
+                      "surface-tint": "#565e74",
+                      "on-primary-container": "#7c839b",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "secondary": "#006a61",
+                      "surface-dim": "#d8dadc",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#e0e3e5",
+                      "primary-fixed-dim": "#bec6e0",
+                      "tertiary-fixed": "#c4e7ff",
+                      "on-secondary": "#ffffff",
+                      "tertiary": "#000000",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f7f9fb",
+                      "surface": "#f7f9fb",
+                      "inverse-primary": "#bec6e0",
+                      "tertiary-fixed-dim": "#7bd0ff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#00201d",
+                      "on-tertiary-fixed-variant": "#004c69",
+                      "on-background": "#191c1e",
+                      "inverse-surface": "#2d3133",
+                      "on-primary-fixed": "#131b2e",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "background": "#f7f9fb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "120px",
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "container-max": "1200px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .soft-shadow {
+            box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.04);
+        }
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="antialiased font-body-md text-body-md text-on-surface bg-background overflow-x-hidden">
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="index.html"><span style="background-color: rgb(247, 249, 251);">Chan Kar Wai</span></a>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="index.html">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="about.html">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="academic.html">Academic</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed pb-1" href="technical.html">Projects</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="contact.html">Contact</a>
+</div>
+<button class="hidden md:block font-label-md text-label-md px-4 py-2 bg-primary text-on-primary rounded-DEFAULT hover:bg-secondary transition-colors" onclick="window.location.href='detail.html'">
+                Resume
+            </button>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-[100px] pb-section-gap max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col gap-section-gap">
+<section class="flex flex-col items-start gap-gutter mt-12 md:mt-24">
+<div class="inline-flex items-center justify-center px-3 py-1 bg-surface-container-low text-secondary rounded-full border border-secondary/20">
+<span class="font-label-md text-label-md tracking-wider uppercase">NEURO-SYMBOLIC AI & AGENTIC WORKFLOWS</span>
+</div>
+<h1 class="font-display text-display text-primary max-w-4xl">
+                Multi-Agent Stock Trading Decision Support System
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+                A neuro-symbolic financial framework combining Large Language Model (LLM) agents with a mathematical Fuzzy Logic Controller (FLC) to handle market uncertainty.
+            </p>
+<div class="w-full mt-8 rounded-lg overflow-hidden soft-shadow bg-surface-container-lowest border border-outline-variant/30">
+<img alt="Trading Dashboard UI" class="w-full h-auto object-cover max-h-[600px]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiCCz089IwW1MTMXjpWj6WNHWP27cXc0XQEHltI7QGQIE7DT9Tkm4Qoa8JJuRC6foJcBlShTnHMzVTGHbCHO3WnoVAskT9RDtJ2Ap79z5gO-86mg4LVZP_JuQu6JeM2xdNUJPV4u5lAmEZMb2B-fhE8nHc_PkuPBAMLveI5a1cNqioumSy4weWiFRLrCjN8Gng4Ylkc_B8t0mtDg1WboKydbAGhjDTE7peByaYipVftAIKXysTLkgNxOd8cs6bUWDGOlIMQXrxl_XD">
+</div>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest p-8 rounded-xl soft-shadow flex flex-col gap-2 border border-outline-variant/20 hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-2">calendar_today</span>
+<h3 class="font-headline-md text-headline-md text-primary">Timeline</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Ongoing (Architecture Phase)</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl soft-shadow flex flex-col gap-2 border border-outline-variant/20 hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-2">person</span>
+<h3 class="font-headline-md text-headline-md text-primary">My Role</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Financial Expert & Rules Engineer</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-xl soft-shadow flex flex-col gap-2 border border-outline-variant/20 hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-2">code_blocks</span>
+<h3 class="font-headline-md text-headline-md text-primary">Tech Stack</h3>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full">Python</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full">CrewAI / LangChain</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full">scikit-fuzzy</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full">yFinance</span>
+</div>
+</div>
+</section>
+<section class="flex flex-col md:flex-row gap-gutter items-center">
+<div class="flex-1 flex flex-col gap-6">
+<h2 class="font-headline-lg text-headline-lg text-primary">The Challenge</h2>
+<div class="font-body-lg text-body-lg text-on-surface-variant space-y-4">
+<p class="">Traditional algorithmic trading systems rely on rigid binary thresholds (like "If RSI > 70, Sell") that fail to adapt to non-linear market volatility and unprecedented market shifts. Conversely, pure LLMs excel at processing sentiment but struggle to reliably translate ambiguous grey areas into precise, mathematically sound risk execution without hallucinating.</p>
+<p class="">The core challenge of this system architecture is translating qualitative market intelligence—such as conflicting technical indicators and volatile news sentiment—into safe, quantifiable, and structured trading actions before exposing capital to drawdowns.</p>
+</div>
+</div>
+<div class="flex-1 w-full bg-surface-container-lowest p-6 rounded-xl soft-shadow border border-outline-variant/20">
+<img alt="Market Volatility Graph" class="w-full h-auto rounded-lg object-cover aspect-video" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq_gvzftIEmF2v5Q7p-2JeJHy4NI0Ah7rDW345NNE1uOFVAbJQ7cu3nptC7ddS5UVAnGxqDqvC4hwAXH9YfjYkL9RZ81dojvLaV6Q75YpqLO2Qt7JT4198uZLQD1HQxIYyogv_c-LkfoaK5B9XfJzKm_RNSvIQNB8UUNUiuhgK4JRbZn_5HlkmDMAQIgFMpKbRVn3RXLXvp5OIgjAYMHbJCTr9LES8exLljY3KY9_fF2_UrPDtjOxSFJr5nGz0R1cmtSUo8VQdsU0i">
+</div>
+</section>
+<section class="flex flex-col-reverse md:flex-row gap-gutter items-center">
+<div class="flex-1 w-full bg-surface-container-lowest p-6 rounded-xl soft-shadow border border-outline-variant/20">
+<img alt="System Architecture Diagram" class="w-full h-auto rounded-lg object-cover aspect-video" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFSbV4Pqa-4-caGnJu6w9PiKHvRuBxZlP40u9PY0RYvCanrUiuD0HW2DvnrlZS5DRnkRFnXbjQ6AeoN0oJbd750awuEDpTh0kqtqW2862rg-CXP0gQiz94J-mbnBJnkxGuRQS2JazISJiaZueUr9lu2pHCinszx5E4pzft-zdDpi02JIuNIhx3NGBMgYByzhb_7KtowarpfMfHTpWFF1bOTJBxsuZrbwwGzTPty7VeLqv1wP4SIMd5-b4jcOFttLBTLJ_qwH2UPbblC-M">
+</div>
+<div class="flex-1 flex flex-col gap-6">
+<h2 class="font-headline-lg text-headline-lg text-primary">The Proposed Architecture</h2>
+<div class="font-body-lg text-body-lg text-on-surface-variant space-y-4">
+<p class="">As the Financial Expert on the team, I designed the specialized "If-Then" trading matrix and heuristics that govern the system's decision boundaries. The proposed architecture deploys a Multi-Agent System (MAS) consisting of specialized agents: a Daily Data Agent for news processing, a Perception Agent for indicator extraction, a Cognition Agent for fuzzy rule evaluation, and an Execution Agent for risk management.</p>
+<p class="">The analytical outputs from the LLM agents are passed as crisp inputs into a customized Fuzzy Logic Controller built with scikit-fuzzy. By mapping metrics to non-linear membership functions, the FLC defuzzifies complex market states into a structured 1-to-5 risk-adjusted recommendation scale delivered back to the user as a human-readable decision support tool.</p>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-8">
+<h2 class="font-headline-lg text-headline-lg text-primary text-center">System in Action</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-primary-container text-on-primary-container rounded-xl p-8 shadow-inner flex flex-col justify-center items-center text-center gap-4 h-[400px] border border-primary/10">
+<span class="material-symbols-outlined text-[48px] text-secondary">account_tree</span>
+<h3 class="font-headline-md text-headline-md">Agentic Workflow Routing</h3>
+<p class="font-body-md text-body-md text-on-primary-container/80 max-w-sm">
+        High-level architectural data flow mapping signals from the Perception and News Agents down to the core Fuzzy Inference System.
+    </p>
+</div>
+<div class="bg-primary-container text-on-primary-container rounded-xl p-8 shadow-inner flex flex-col justify-center items-center text-center gap-4 h-[400px] border border-primary/10">
+<span class="material-symbols-outlined text-[48px] text-secondary">functions</span>
+<h3 class="font-headline-md text-headline-md">Fuzzy Membership Definition</h3>
+<p class="font-body-md text-body-md text-on-primary-container/80 max-w-sm">
+        Mathematical membership function models turning numeric financial indicators into linguistic fuzzy sets for evaluation.
+    </p>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full py-section-gap bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto gap-8 md:gap-0">
+<div class="font-headline-md text-headline-md text-primary dark:text-inverse-primary">Chan Kar Wai</div>
+<div class="flex gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="https://www.linkedin.com/in/leonardo-chan-475402231" target="_blank">LinkedIn</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="https://github.com/leonardochan1234" target="_blank">GitHub</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="contact.html">Email</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70" href="#">Privacy Policy</a>
+</div>
+<div class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface">
+                © 2024 Graduate Portfolio. Built with precision.
+            </div>
+</div>
+</footer>
+</body></html>

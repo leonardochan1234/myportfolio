@@ -1,0 +1,221 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>My Resume - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Smooth Accordion Transition */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .accordion-content.is-open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+    </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "surface-container-high": "#e6e8ea",
+                            "tertiary-container": "#001e2c",
+                            "on-background": "#191c1e",
+                            "primary-fixed-dim": "#bec6e0",
+                            "on-primary-fixed-variant": "#3f465c",
+                            "error-container": "#ffdad6",
+                            "surface-container-lowest": "#ffffff",
+                            "on-tertiary-container": "#008ebf",
+                            "surface-bright": "#f7f9fb",
+                            "surface-container-low": "#f2f4f6",
+                            "on-error": "#ffffff",
+                            "inverse-primary": "#bec6e0",
+                            "inverse-on-surface": "#eff1f3",
+                            "error": "#ba1a1a",
+                            "primary": "#000000",
+                            "on-surface-variant": "#45464d",
+                            "surface-container-highest": "#e0e3e5",
+                            "on-error-container": "#93000a",
+                            "on-primary-container": "#7c839b",
+                            "tertiary-fixed-dim": "#7bd0ff",
+                            "tertiary-fixed": "#c4e7ff",
+                            "on-primary": "#ffffff",
+                            "inverse-surface": "#2d3133",
+                            "on-surface": "#191c1e",
+                            "on-secondary-fixed-variant": "#005049",
+                            "on-secondary-container": "#006f66",
+                            "primary-fixed": "#dae2fd",
+                            "outline-variant": "#c6c6cd",
+                            "outline": "#76777d",
+                            "on-tertiary-fixed": "#001e2c",
+                            "surface-tint": "#565e74",
+                            "surface": "#f7f9fb",
+                            "on-tertiary": "#ffffff",
+                            "on-primary-fixed": "#131b2e",
+                            "surface-variant": "#e0e3e5",
+                            "background": "#f7f9fb",
+                            "tertiary": "#000000",
+                            "surface-container": "#eceef0",
+                            "on-tertiary-fixed-variant": "#004c69",
+                            "surface-dim": "#d8dadc",
+                            "secondary-fixed-dim": "#6bd8cb",
+                            "primary-container": "#131b2e",
+                            "on-secondary-fixed": "#00201d",
+                            "secondary-fixed": "#89f5e7",
+                            "secondary-container": "#86f2e4",
+                            "secondary": "#006a61",
+                            "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "container-max": "1200px",
+                            "margin-desktop": "64px",
+                            "gutter": "24px",
+                            "margin-mobile": "20px",
+                            "base": "8px",
+                            "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                            "headline-lg-mobile": ["Inter"],
+                            "body-lg": ["Plus Jakarta Sans"],
+                            "display": ["Inter"],
+                            "label-md": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                            "display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface-bright text-on-surface antialiased min-h-screen flex flex-col font-body-md text-body-md" data-mode="connect">
+<nav class="bg-surface/80 backdrop-blur-md dark:bg-inverse-surface/80 w-full top-0 sticky z-50 flat transition-all duration-300">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary tracking-tight" href="index.html">Chan Kar Wai</a>
+<ul class="hidden md:flex items-center gap-8"><li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary duration-200 transition-colors" href="index.html">Home</a></li><li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary duration-200 transition-colors" href="about.html">About</a></li><li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary duration-200 transition-colors" href="academic.html">Academic</a></li><li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary duration-200 transition-colors" href="technical.html">Projects</a></li><li class=""><a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary duration-200 transition-colors" href="contact.html">Contact</a></li></ul>
+<button class="hidden md:inline-flex items-center justify-center border-2 border-secondary text-secondary hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-300 px-6 py-2 rounded-full font-label-md text-label-md" onclick="window.location.href='detail.html'">Resume</button>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16 md:py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-gutter">
+<div class="md:col-span-4 lg:col-span-4">
+<div class="md:sticky md:top-32 space-y-6">
+<div>
+<h1 class="font-display text-display text-primary mb-2">My Resume</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">A summary of my academic background, professional experience, and technical skill set.</p>
+</div>
+<a href="https://drive.google.com/file/d/1DucqNHbCDgV4EHwQE5nM3Grb1KYj_j3P/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-secondary-container hover:text-on-secondary-container text-on-secondary transition-colors duration-300 px-6 py-3 rounded-full font-label-md text-label-md w-full md:w-auto shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 20px;">download</span>
+                        Download PDF
+                    </a>
+</div>
+</div>
+<div class="md:col-span-8 lg:col-span-7 lg:col-start-6 space-y-4">
+<div class="border-b border-outline-variant/50 pb-4 group">
+<button aria-expanded="true" class="accordion-trigger w-full flex justify-between items-center py-4 text-left focus:outline-none">
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">Work Experience</h2>
+<span class="material-symbols-outlined text-outline transition-transform duration-300 transform rotate-180">expand_more</span>
+</button>
+<div class="accordion-content is-open">
+<div class="accordion-inner pb-6 pt-2 space-y-8"><div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2 before:bottom-0 before:w-px before:bg-outline-variant"><div class="absolute left-[-4px] top-2.5 w-2 h-2 rounded-full bg-secondary"></div><div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2"><h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Hardware Testing Technician</h3><span class="font-label-md text-label-md text-on-surface-variant mt-1 sm:mt-0">May 2024 – Sep 2024</span></div><p class="font-label-md text-label-md text-secondary mb-4 uppercase tracking-wider">IVY Technologies</p><ul class="space-y-3 font-body-md text-body-md text-on-surface-variant list-none"><li class="relative pl-5 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-outline">Executed rigorous motherboard diagnostics and quality assurance using hardware-level programming protocols.</li><li class="relative pl-5 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-outline">Managed technical sourcing and component inventory to ensure continuous, high-efficiency assembly pipelines.</li></ul></div><div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2 before:bottom-0 before:w-px before:bg-outline-variant"><div class="absolute left-[-4px] top-2.5 w-2 h-2 rounded-full bg-outline-variant"></div><div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2"><h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Customer Operations</h3><span class="font-label-md text-label-md text-on-surface-variant mt-1 sm:mt-0">Feb 2022 – Aug 2022, July 2025 – Sep 2025</span></div><p class="font-label-md text-label-md text-secondary mb-4 uppercase tracking-wider">Haidilao</p><ul class="space-y-3 font-body-md text-body-md text-on-surface-variant list-none"><li class="relative pl-5 before:content-[''] before:absolute before:left-0 before:top-2.5 before:w-1.5 before:h-1.5 before:rounded-full before:bg-outline">Mastered rapid multitasking, time management, and direct client communication in a highly demanding, fast-paced environment.</li></ul></div></div>
+</div>
+</div>
+<div class="border-b border-outline-variant/50 pb-4 group">
+<button aria-expanded="true" class="accordion-trigger w-full flex justify-between items-center py-4 text-left focus:outline-none">
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">Education</h2>
+<span class="material-symbols-outlined text-outline transition-transform duration-300 rotate-180">expand_more</span>
+</button>
+<div class="accordion-content is-open">
+<div class="accordion-inner pb-6 pt-2 space-y-6"><div class="space-y-8"><div class="border-l-2 border-secondary pl-4 space-y-3"><div><h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Bachelor of Computer Science (Artificial Intelligence) | 2024 - Present</h3><p class="font-body-md text-body-md text-secondary font-bold">Universiti Teknikal Malaysia Melaka (UTeM)</p></div><p class="font-body-md text-body-md text-on-surface-variant">Passionate about computer vision and intelligent decision support systems. Experienced in developing traffic sign recognition pipelines and hybrid machine learning models. Recently engineered an ANFIS-based stock market prediction system using PyTorch, integrated with local LLMs for enhanced decision support.</p><div class="flex items-center gap-2 text-secondary"><span class="material-symbols-outlined text-[20px]">workspace_premium</span><span class="font-label-md text-label-md">Dean's List Award for three consecutive semesters.</span></div><div><p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-2">Key Modules</p><div class="flex flex-wrap gap-2"><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Machine Learning</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Neural Network</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Image Processing and Pattern Recognition</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Evolutionary Computing</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Software Engineering</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Fuzzy Logic</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Knowledge-Based System</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Data Structures &amp; Algorithms</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Object-Oriented Programming</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Databases</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Operating Systems</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Computer Organisation and Architecture</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Data Communication and Networking</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Information Technology Security</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Natural Language Processing</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Artificial Intelligence in Robotics and Automation</span><span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-medium">Artificial Intelligence Project Management</span></div></div></div><div class="border-l-2 border-outline-variant pl-4 space-y-3"><div><h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Sijil Tinggi Persekolahan Malaysia (STPM) | 2022 - 2024</h3><p class="font-body-md text-body-md text-on-surface-variant">Kolej Tingkatan Enam Hutchings | CGPA: 3.68</p></div><p class="font-body-md text-body-md text-on-surface-variant">Pre-university program balancing social science disciplines with specialized ICT coursework. Acquired foundational technical skills in C programming, multimedia, and databases SQL, supported by macro-level analytical skills developed through Economics and Business Studies.</p><div class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">military_tech</span><span class="font-label-md text-label-md">Director's List Award for two semesters, President of the Basketball Club.</span></div></div><div class="border-l-2 border-outline-variant pl-4 space-y-2"><div><h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Sijil Pelajaran Malaysia (SPM) | 2017 - 2021</h3><p class="font-body-md text-body-md text-on-surface-variant">St. Xavier Institution</p></div><p class="font-body-md text-body-md text-on-surface-variant">Science stream specialization. Participated actively in STEM-related extracurricular activities.</p></div></div></div>
+</div>
+</div>
+<div class="border-b border-outline-variant/50 pb-4 group">
+<button aria-expanded="false" class="accordion-trigger w-full flex justify-between items-center py-4 text-left focus:outline-none">
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">Projects &amp; Extracurriculars</h2>
+<span class="material-symbols-outlined text-outline transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="accordion-inner pb-6 pt-2 space-y-6"><div class="bg-surface p-6 rounded-lg border border-outline-variant/30 hover:shadow-sm transition-shadow duration-300"><div class="flex items-center gap-3 mb-3"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">code</span><h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Applied AI Developer</h3></div><p class="font-body-md text-body-md text-on-surface-variant">Engineered an Adaptive Stock Trading System, a Malaysian Traffic Sign Recognition model, and a C++ Enterprise Inventory System.</p></div><div class="bg-surface p-6 rounded-lg border border-outline-variant/30 hover:shadow-sm transition-shadow duration-300"><div class="flex items-center gap-3 mb-3"><span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">sports_basketball</span><h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">President of Basketball Club @ KTE Hutchings</h3></div><p class="font-body-md text-body-md text-on-surface-variant">Led team strategies, communication, and training regimens, successfully securing 1 gold and 1 silver medal in regional competitive tournaments (2023).</p></div></div>
+</div>
+</div>
+<div class="border-b border-outline-variant/50 pb-4 group">
+<button aria-expanded="false" class="accordion-trigger w-full flex justify-between items-center py-4 text-left focus:outline-none">
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">Technical Skills</h2>
+<span class="material-symbols-outlined text-outline transition-transform duration-300">expand_more</span>
+</button>
+<div class="accordion-content">
+<div class="accordion-inner pb-6 pt-4"><div class="space-y-8"><div><p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-4">Languages</p><div class="flex flex-wrap gap-3"><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">Python</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">C++</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">C</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">Java</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">MATLAB</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">SQL</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">Linux/Bash</span></div></div><div><p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-4">Frameworks &amp; Tools</p><div class="flex flex-wrap gap-3"><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">PyTorch</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">OpenCV</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">Scikit-Learn</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">CLIPS</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">MySQL</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">yFinance</span></div></div><div><p class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-4">Spoken Languages</p><div class="flex flex-wrap gap-3"><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">English</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">Malay</span><span class="bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full font-label-md text-label-md shadow-sm">Chinese (Mandarin, Cantonese, Hokkien)</span></div></div></div></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-surface dark:bg-inverse-surface w-full mt-auto">
+<div class="w-full py-12 md:py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center border-t border-outline-variant/30 gap-6">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary text-center md:text-left">Chan Kar Wai</div>
+<div class="font-label-md text-label-md text-on-surface-variant text-center">
+                © 2024 UI Architect. All rights reserved.
+            </div>
+<ul class="flex items-center gap-6">
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary opacity-80 hover:opacity-100 transition-all" href="contact.html">Email</a></li>
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary opacity-80 hover:opacity-100 transition-all" href="https://github.com/leonardochan1234" target="_blank">GitHub</a></li>
+<li class=""><a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary opacity-80 hover:opacity-100 transition-all" href="https://www.linkedin.com/in/leonardo-chan-475402231" target="_blank">LinkedIn</a></li>
+</ul>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const triggers = document.querySelectorAll('.accordion-trigger');
+            
+            triggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const content = trigger.nextElementSibling;
+                    const icon = trigger.querySelector('.material-symbols-outlined');
+                    const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+                    
+                    // Toggle current
+                    if (isExpanded) {
+                        trigger.setAttribute('aria-expanded', 'false');
+                        content.classList.remove('is-open');
+                        icon.classList.remove('rotate-180');
+                    } else {
+                        trigger.setAttribute('aria-expanded', 'true');
+                        content.classList.add('is-open');
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Autonomous Robot Expert System - Case Study</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-secondary-container": "#006f66",
+                "inverse-primary": "#bec6e0",
+                "inverse-on-surface": "#eff1f3",
+                "surface-container": "#eceef0",
+                "surface-dim": "#d8dadc",
+                "on-primary-container": "#7c839b",
+                "primary": "#000000",
+                "primary-fixed-dim": "#bec6e0",
+                "on-background": "#191c1e",
+                "secondary-container": "#86f2e4",
+                "on-surface": "#191c1e",
+                "surface-variant": "#e0e3e5",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed-variant": "#3f465c",
+                "surface-tint": "#565e74",
+                "surface": "#f7f9fb",
+                "tertiary-container": "#001e2c",
+                "on-tertiary-fixed-variant": "#004c69",
+                "on-tertiary": "#ffffff",
+                "on-tertiary-fixed": "#001e2c",
+                "on-primary": "#ffffff",
+                "on-error-container": "#93000a",
+                "outline": "#76777d",
+                "on-tertiary-container": "#008ebf",
+                "tertiary": "#000000",
+                "primary-fixed": "#dae2fd",
+                "on-secondary-fixed-variant": "#005049",
+                "on-secondary-fixed": "#00201d",
+                "secondary-fixed-dim": "#6bd8cb",
+                "on-primary-fixed": "#131b2e",
+                "inverse-surface": "#2d3133",
+                "tertiary-fixed-dim": "#7bd0ff",
+                "surface-container-high": "#e6e8ea",
+                "error": "#ba1a1a",
+                "tertiary-fixed": "#c4e7ff",
+                "surface-container-lowest": "#ffffff",
+                "surface-bright": "#f7f9fb",
+                "surface-container-low": "#f2f4f6",
+                "outline-variant": "#c6c6cd",
+                "primary-container": "#131b2e",
+                "error-container": "#ffdad6",
+                "background": "#f7f9fb",
+                "secondary": "#006a61",
+                "on-surface-variant": "#45464d",
+                "secondary-fixed": "#89f5e7",
+                "on-error": "#ffffff",
+                "surface-container-highest": "#e0e3e5"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "section-gap": "120px",
+                "gutter": "24px",
+                "container-max": "1200px",
+                "base": "8px",
+                "margin-mobile": "20px",
+                "margin-desktop": "64px"
+        },
+        "fontFamily": {
+                "display": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "headline-lg-mobile": [
+                        "Inter"
+                ],
+                "body-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "headline-lg": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Plus Jakarta Sans"
+                ]
+        },
+        "fontSize": {
+                "display": [
+                        "48px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .soft-shadow {
+            box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.04);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 24px 0px rgba(0, 0, 0, 0.08);
+        }
+        .tech-chip {
+            background-color: #F0FDFA; /* Light Teal approximation */
+            color: #006a61; /* secondary / dark teal */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-secondary-container selection:text-on-secondary-container" data-mode="connect">
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm glass-nav">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="index.html">Chan Kar Wai</a>
+<div class="hidden md:flex items-center space-x-8">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="index.html">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="about.html">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="academic.html">Academic</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed pb-1 hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="technical.html">Projects</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="contact.html">Contact</a>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-full hover:bg-secondary transition-colors duration-300 active:scale-95 transition-transform" onclick="window.location.href='detail.html'">
+                    Resume
+                </button>
+</div>
+<button class="md:hidden text-primary p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-[100px] pb-section-gap">
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-16 pb-12 flex flex-col items-center text-center">
+<span class="tech-chip font-label-md text-label-md px-4 py-1 rounded-full mb-6 inline-block uppercase">KNOWLEDGE ENGINEERING</span>
+<h1 class="font-display text-display text-primary mb-6 max-w-4xl">AI Robot Expert System</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-12">
+                A rule-based decision support system built in CLIPS to automate safety monitoring, task assignment, and battery optimization for industrial robot fleets.
+            </p>
+<div class="w-full aspect-[16/9] md:aspect-[21/9] rounded-xl overflow-hidden soft-shadow relative">
+<img alt="Robot navigation logic visualization" class="w-full h-full object-cover" data-alt="A highly detailed 3D visualization of a futuristic robot navigation interface. The scene shows a complex grid overlaid on an industrial warehouse environment, representing heuristic pathfinding algorithms in action. Glowing teal lines plot movement vectors against a bright, pristine minimalist background typical of modern corporate technical diagrams. The lighting is soft and ambient, emphasizing a clean, clinical, and precise technological mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgFxMoZhW4w6gRKszM5z3EoM4JLkD1ZBlkkAanu37JbzCnyvsbwF-aDCM9gQAL0ZeBk_6t7dMmrjR7hu5mnmuEV7SXeG2BDfld7JrUKnZJG3OqnBMdcmmgooVwFPO3woxrLOHOAeLxCVAb2wMQS-6zsjQoMWIuMdyPOdFDnB9DTazsuUresxeIKpr6ti7-M3FsmmVFkoCkiL2btKwRwwq6tbFVCc-INkKU6HmuFh5JdAAVH4xtExR4-NZd9Fh2cDWVk7v5mrbfpfrVys0">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/20 to-transparent"></div>
+</div>
+</section>
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant soft-shadow hover-lift">
+<div class="flex items-center space-x-3 mb-4">
+<span class="material-symbols-outlined text-secondary">calendar_month</span>
+<h3 class="font-label-md text-label-md text-primary uppercase">Timeline</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Nov 2025 – Jan 2026</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant soft-shadow hover-lift">
+<div class="flex items-center space-x-3 mb-4">
+<span class="material-symbols-outlined text-secondary">person</span>
+<h3 class="font-label-md text-label-md text-primary uppercase">My Role</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Knowledge Engineer</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant soft-shadow hover-lift">
+<div class="flex items-center space-x-3 mb-4">
+<span class="material-symbols-outlined text-secondary">code</span>
+<h3 class="font-label-md text-label-md text-primary uppercase">Tech Stack</h3>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="tech-chip font-label-md text-label-md px-3 py-1 rounded-full text-xs">CLIPS</span>
+<span class="tech-chip font-label-md text-label-md px-3 py-1 rounded-full text-xs">KBS</span>
+<span class="tech-chip font-label-md text-label-md px-3 py-1 rounded-full text-xs">Inference Engine</span>
+<span class="tech-chip font-label-md text-label-md px-3 py-1 rounded-full text-xs">Production Rules</span>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-5 order-2 lg:order-1">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6">The Challenge</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                        Managing multi-robot fleets in smart industrial settings manually results in critical operational bottlenecks, slow hazard responses, and a high rate of human error in monitoring real-time diagnostics.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        If critical sensor readings—like unexpected path obstacles, network disconnects, or sudden smoke spikes—are not analyzed instantly with deterministic logic, it can lead to catastrophic hardware damage and severe safety risks for human workers on the factory floor.
+                    </p>
+</div>
+<div class="lg:col-span-7 order-1 lg:order-2">
+<div class="bg-surface-container-low rounded-xl relative overflow-hidden h-[400px] soft-shadow border border-outline-variant hover:border-secondary transition-colors group border-solid p-0">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbw4ru_fyc-dG8Z1kJfMfdSYdGS_3k1JJljZXVHGcrL-wjiMVep0HdQeQL4lovI07u7EDOEj2JrI1kzCQ8H45WMVnN0Sj4hAa7oRAGaPaVuZ5mJfgkgYSf9hT9KNu9PY4LaDzBz8Yfd_pReiAYzwtooPt7AGWyYI8mSAzNQGd8SFw5wpA6tLRaXXCDY-Kb3Piq5fC-A8c1N_Wrkss1daBbICA4pJ52Zys508kwy8Ha1r1ozbVd_jNQCA0qJN3er3WUlOkXhmv8H_y9AFU" alt="Robotic fleet management dashboard visualization" class="w-full h-full object-cover rounded-xl">
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap bg-surface-bright">
+<div class="mb-12 text-center max-w-3xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-6">The Solution</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    I modeled and built a fully functional rule-based expert system from conducting an interview with expert named Dr Imran and use the CLIPS programming language, capturing human expert heuristics from industrial automation standards. The system monitors live robot attributes (battery, connectivity, sensor flags) and executes a strict logical sequence to validate operations before firing safety-first protocols or processing resource allocations.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px]">
+<div class="md:col-span-2 md:row-span-2 bg-surface-container-lowest rounded-xl p-8 border border-outline-variant soft-shadow flex justify-between group overflow-hidden relative"><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 h-full items-center">
+    <div class="flex flex-col justify-center">
+        <h3 class="font-headline-md text-headline-md text-primary mb-4">Inference Engine Diagram</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+            Built a rule execution engine utilizing forward-chaining logical dependencies to actively match environmental facts against production rules.
+        </p>
+    </div>
+    <div class="relative h-full min-h-[200px] rounded-lg overflow-hidden border border-outline-variant">
+        <img alt="Inference Engine Diagram" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, abstract 3D visualization of a flow chart or inference engine diagram floating in a bright, white studio space. Transparent acrylic blocks and glowing teal connections represent nodes and edges of logic arrays. The scene is brightly lit with soft shadows, creating a pristine, corporate technology vibe that focuses on structured knowledge and data processing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnzynw4iomf-0yNo00htoQYvWj9yeYNIe1t1B-P4xgfQoS5DqCn2BpgfdGoaqu1_wnnwoNP2sE7LGioJs-I3g_VArS89AV8Zb7DND5M0Mw4dW-I6hOSkM9IVZBxJlegF_B8BYhKnBy8Xp_ShclTF5WwbabwlkP41sOpHJQmR_xQwGqK7vurQ5h1DXxnRbcaVya1HNXy9vk_osgBWBC0k2UPOT7bNZvLHoDNfgSqkaVg7w19342VMCq-OgOKgGNMSc0V4NsBJ66GmpLuRw">
+    </div>
+</div></div>
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant soft-shadow flex flex-col justify-center items-center text-center hover-lift">
+<span class="material-symbols-outlined text-[48px] text-secondary mb-4">account_tree</span>
+<h4 class="font-label-md text-label-md text-primary mb-2">Forward Chaining</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Dynamically evaluates live sensor variables (e.g., Smoke, Obstacles) to instantly trigger emergency overrides.</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant soft-shadow flex flex-col justify-center items-center text-center hover-lift">
+<span class="material-symbols-outlined text-[48px] text-secondary mb-4">rule</span>
+<h4 class="font-label-md text-label-md text-primary mb-2">Production Rules</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Formulated strict operational templates (e.g., Checking Robot Existence → Verification of Safety Status → Verification of Battery threshold → Task Cost Deduction).</p>
+</div>
+</div>
+</section>
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-12 text-center">Multimedia Demos</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden soft-shadow group">
+<div class="aspect-video relative overflow-hidden bg-surface-container flex items-center justify-center">
+<img alt="Logic Flow Demo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" data-alt="A sleek computer monitor displaying a software interface with intricate logic flow charts and blocks of code. The screen glows against a minimalist white background, emphasizing clean HCI design. Accents of teal highlight active data streams within the interface, representing the real-time processing of the expert system. The overall aesthetic is professional, academic, and uncluttered." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkjcFE9adjzdJ_NrZWxALUUSScJhHpRGVKcF1c7tEoLBGec985h4qYw1HipiYRA2IwctiPOiOv8_iGToC-zd8P4wvEWUQ2L9KhE_6SS7WMrPGW-VAJjwQukhSNt2k-k9IX9PlAM9-ylxBfbnE2cqel4AZ2leTVjgp8XWA881sVC_w4TyL8cvDLtFsI_4iPzkySK-HJmEhRHD3WacVrFpJGp3L7k9ZxTFDpCI_c9CVHkYhMGhQOaiPLvDCZBLUYKteCa-05SxpK_gRf">
+<button class="absolute bg-surface-container-lowest/80 backdrop-blur-sm p-4 rounded-full text-secondary hover:bg-secondary hover:text-on-secondary transition-colors duration-300">
+<span class="material-symbols-outlined text-[32px] block">play_arrow</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">CLIPS CLI Execution</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Demonstration of the main control interface processing active registration, task difficulty parameters, and automatic status changes.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden soft-shadow group">
+<div class="aspect-video relative overflow-hidden bg-surface-container flex items-center justify-center">
+<img alt="Simulation Video" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" data-alt="A bright, pristine laboratory setting showing a small, sleek autonomous robotic vehicle navigating a maze made of clean white panels. The robot features subtle teal LED indicators. The image is captured from a high angle, looking down at the test environment. The lighting is high-key and uniform, reflecting a rigorous, modern academic testing facility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhHFSWn1NZqmaALDWrWCcoaU8AF-KpUxtvzsbUAGB2oDZEgJch2Vs_rNEGn2timI5t1TtzT-NA17sxOjpNWNg5hpYPeNnQxnCRncPBhYS6sdYGQ6gkAT2-X2MGDgJGKmSuxyDJC4J8pX--K0VE3ULU8K2wnbWv32lNb7jJ-EEKS3solNsKLjihKTCnqE7yHH0XdTagurSBKU_GQzwzF9xR5uPbiMau7wePG6GdCDkl3HlAwmZ9M46LQiFuRPv1ZR3a0UZMZ0UcTzeq">
+<button class="absolute bg-surface-container-lowest/80 backdrop-blur-sm p-4 rounded-full text-secondary hover:bg-secondary hover:text-on-secondary transition-colors duration-300">
+<span class="material-symbols-outlined text-[32px] block">play_arrow</span>
+</button>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Emergency Fleet Report</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Real-time logging output showcasing a critical smoke alert automatically forcing a global system shutdown across the fleet to preserve worker safety.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full py-section-gap border-t border-outline-variant dark:border-outline bg-surface dark:bg-inverse-surface">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-6 md:space-y-0">
+<a class="font-headline-md text-headline-md text-primary dark:text-inverse-primary opacity-100 hover:opacity-70 transition-opacity" href="index.html">Chan Kar Wai</a>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="https://www.linkedin.com/in/leonardo-chan-475402231" target="_blank">LinkedIn</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="https://github.com/leonardochan1234" target="_blank">GitHub</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="contact.html">Email</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface text-center md:text-right">
+                © 2024 Graduate Portfolio. Built with precision.
+            </div>
+</div>
+</footer>
+</body></html>

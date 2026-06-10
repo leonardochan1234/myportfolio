@@ -1,0 +1,248 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Projects Gallery - Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-fixed": "#89f5e7",
+                        "surface-variant": "#e0e3e5",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "secondary-container": "#86f2e4",
+                        "on-secondary-container": "#006f66",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-container": "#008ebf",
+                        "on-tertiary-fixed": "#001e2c",
+                        "tertiary": "#000000",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "primary": "#000000",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "background": "#f7f9fb",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#005049",
+                        "surface-container": "#eceef0",
+                        "error": "#ba1a1a",
+                        "primary-container": "#131b2e",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed": "#131b2e",
+                        "outline": "#76777d",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#00201d",
+                        "on-primary": "#ffffff",
+                        "secondary": "#006a61",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#001e2c",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#45464d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "base": "8px",
+                        "container-max": "1200px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display": ["Inter"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .soft-shadow {
+            box-shadow: 0px 0px 20px 0px rgba(0, 0, 0, 0.04);
+        }
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 30px 0px rgba(0, 0, 0, 0.08);
+        }
+        .img-scale {
+            transition: transform 0.5s ease;
+        }
+        .hover-lift:hover .img-scale {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-[80px]">
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm glass-nav">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="index.html">Chan Kar Wai</a>
+<div class="hidden md:flex gap-gutter items-center">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors hover:opacity-80 transition-all duration-300" href="index.html">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors hover:opacity-80 transition-all duration-300" href="about.html">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors hover:opacity-80 transition-all duration-300" href="academic.html">Academic</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed pb-1 hover:opacity-80 transition-all duration-300" href="technical.html">Projects</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors hover:opacity-80 transition-all duration-300" href="contact.html">Contact</a>
+</div>
+<button class="font-label-md text-label-md bg-primary text-on-primary px-4 py-2 rounded border border-transparent hover:bg-secondary transition-colors active:scale-95 transition-transform" onclick="window.location.href='detail.html'">Resume</button>
+</div>
+</nav>
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<header class="mb-16">
+<h1 class="font-display text-display text-primary mb-4">Technical Portfolio</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">A curated selection of technical projects focusing on artificial intelligence, computer vision, and algorithmic optimization, demonstrating end-to-end development from raw data to functional software.</p>
+</header>
+<div class="flex flex-wrap gap-4 mb-12">
+<button class="font-label-md text-label-md px-6 py-2 rounded-full bg-primary text-on-primary transition-all duration-300">All Work</button>
+<button class="font-label-md text-label-md px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary transition-all duration-300">Machine Learning</button>
+<button class="font-label-md text-label-md px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary transition-all duration-300">Computer Vision</button>
+<button class="font-label-md text-label-md px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary transition-all duration-300">System Architecture</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<a class="md:col-span-12 group block" href="fuzzy.html">
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden soft-shadow hover-lift border border-surface-container flex flex-col h-[600px] md:h-[500px]">
+<div class="h-1/2 md:h-2/3 overflow-hidden bg-surface-container-low relative">
+<img alt="Adaptive Stock Trading Decision Support System" class="w-full h-full object-cover img-scale" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=1200">
+</div>
+<div class="p-8 flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary group-hover:text-secondary transition-colors duration-300">Multi-Agent Stock Trading System</h2>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors duration-300">arrow_outward</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Governed decision boundaries of a neuro-symbolic financial framework combining CrewAI sentiment agents with a mathematical Fuzzy Logic Controller built in scikit-fuzzy to handle market uncertainty.</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full text-xs">Python</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full text-xs">CrewAI</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full text-xs">scikit-fuzzy</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full text-xs">yFinance</span>
+</div>
+</div>
+</article>
+</a>
+<a class="md:col-span-6 group block" href="airobot.html">
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden soft-shadow hover-lift border border-surface-container flex flex-col h-[450px]">
+<div class="h-48 overflow-hidden bg-surface-container-low relative">
+<img alt="AI Robot Fleet Expert System" class="w-full h-full object-cover img-scale" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=600">
+</div>
+<div class="p-6 flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors duration-300">AI Robot Fleet Expert System</h2>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors duration-300">arrow_outward</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">A rule-based decision support system modeled from expert heuristics and developed in CLIPS to automate safety-first monitoring, battery thresholds, and path override vectors.</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="tech-chip font-label-md text-label-md px-3 py-1 rounded-full text-xs">CLIPS</span>
+<span class="tech-chip font-label-md text-label-md px-3 py-1 rounded-full text-xs">KBS</span>
+<span class="tech-chip font-label-md text-label-md px-3 py-1 rounded-full text-xs">Forward Chaining</span>
+</div>
+</div>
+</article>
+</a>
+<a class="md:col-span-6 group block" href="traffic.html">
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden soft-shadow hover-lift border border-surface-container flex flex-col h-[450px]">
+<div class="h-48 overflow-hidden bg-surface-container-low relative">
+<img alt="Malaysian Traffic Sign Recognition" class="w-full h-full object-cover img-scale" src="https://images.unsplash.com/photo-1562613528-4d0856802a04?auto=format&fit=crop&q=80&w=600">
+</div>
+<div class="p-6 flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors duration-300">Malaysian Traffic Sign Recognition</h2>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors duration-300">arrow_outward</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">An optimized computer vision system leveraging a linear SVM architecture with HOG feature extraction to classify 66 unique local traffic sign classes, achieving a near-perfect accuracy threshold of 99.74%.</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full text-xs">Python</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full text-xs">OpenCV</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full text-xs">PyTorch</span>
+</div>
+</div>
+</article>
+</a>
+<a class="md:col-span-6 group block" href="workshop.html">
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden soft-shadow hover-lift border border-surface-container flex flex-col h-[450px]">
+<div class="h-48 overflow-hidden bg-surface-container-low relative">
+<img alt="C++ Enterprise Inventory Management" class="w-full h-full object-cover img-scale" src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&q=80&w=600">
+</div>
+<div class="p-6 flex flex-col justify-between flex-grow">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors duration-300">C++ Enterprise Inventory Management</h2>
+<span class="material-symbols-outlined text-outline group-hover:text-secondary transition-colors duration-300">arrow_outward</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">A centralized console application utilizing deep object-oriented principles, explicit try-catch architectures, and multi-table SQL JOIN aggregations to automate high-fidelity profit margin analysis.</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full text-xs">C++</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full text-xs">MySQL</span>
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container font-label-md text-label-md rounded-full text-xs">OOP</span>
+</div>
+</div>
+</article>
+</a>
+</div>
+</main>
+<footer class="w-full py-section-gap border-t border-outline-variant dark:border-outline bg-surface dark:bg-inverse-surface">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto gap-8">
+<div class="font-headline-md text-headline-md text-primary dark:text-inverse-primary font-bold">Chan Kar Wai</div>
+<div class="flex gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70 transition-opacity" href="https://www.linkedin.com/in/leonardo-chan-475402231" target="_blank">LinkedIn</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70 transition-opacity" href="https://github.com/leonardochan1234" target="_blank">GitHub</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70 transition-opacity" href="contact.html">Email</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors opacity-100 hover:opacity-70 transition-opacity" href="#">Privacy Policy</a>
+</div>
+<div class="text-on-surface dark:text-inverse-on-surface font-body-md text-body-md opacity-70">
+                © 2024 Graduate Portfolio. Built with precision.
+            </div>
+</div>
+</footer>
+</body></html>

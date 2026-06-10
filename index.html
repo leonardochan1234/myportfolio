@@ -1,0 +1,220 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Portfolio - Home</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary-fixed": "#89f5e7",
+                        "surface-variant": "#e0e3e5",
+                        "surface": "#f7f9fb",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "secondary-container": "#86f2e4",
+                        "on-secondary-container": "#006f66",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-container": "#008ebf",
+                        "on-tertiary-fixed": "#001e2c",
+                        "tertiary": "#000000",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "primary": "#000000",
+                        "on-background": "#191c1e",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "background": "#f7f9fb",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#005049",
+                        "surface-container": "#eceef0",
+                        "error": "#ba1a1a",
+                        "primary-container": "#131b2e",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed": "#131b2e",
+                        "outline": "#76777d",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#00201d",
+                        "on-primary": "#ffffff",
+                        "secondary": "#006a61",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#001e2c",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f2f4f6",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#45464d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "base": "8px",
+                        "container-max": "1200px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    },
+                    "boxShadow": {
+                        'soft-focus': '0 0 20px 0 rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f9fb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c6c6cd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #76777d;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden selection:bg-secondary selection:text-on-secondary">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm border-none">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="index.html">Chan Kar Wai</a>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-secondary dark:text-secondary-fixed border-b-2 border-secondary dark:border-secondary-fixed pb-1 font-label-md text-label-md hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="index.html">Home</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors font-label-md text-label-md hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="about.html">About</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors font-label-md text-label-md hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="academic.html">Academic</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors font-label-md text-label-md hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="technical.html">Projects</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary transition-colors font-label-md text-label-md hover:opacity-80 transition-all duration-300 active:scale-95 transition-transform" href="contact.html">Contact</a>
+</nav>
+<button class="font-label-md text-label-md px-4 py-2 border border-outline hover:bg-surface-container-high transition-colors rounded active:scale-95 transition-transform" onclick="window.location.href='detail.html'">
+                Resume
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[100px] min-h-screen flex flex-col mb-section-gap">
+<!-- Hero Section -->
+<section class="flex-grow flex items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full py-16 md:py-0">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center w-full">
+<!-- Left: Typography & Actions -->
+<div class="md:col-span-7 flex flex-col gap-6 z-10">
+<div class="inline-flex gap-2 items-center">
+<span class="w-8 h-[2px] bg-secondary rounded-full"></span>
+<span class="font-label-md text-label-md text-secondary tracking-widest uppercase"> AI &amp; COMPUTER SCIENCE UNDERGRADUATE</span>
+</div>
+<h1 class="font-display text-display text-primary max-w-2xl leading-tight">
+                        Bridging complex algorithms with real-world business logic.
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl"> I am a Computer Science student at UTeM specializing in Artificial Intelligence. I focus on developing robust machine learning models, from PyTorch-based financial forecasting systems to computer vision pipelines. By combining deep algorithmic optimization with strong software engineering principles, I build AI solutions that translate complex data into actionable real-world results.</p>
+<!-- Qualities Badges -->
+<div class="flex flex-wrap gap-3 mt-2">
+<span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-full font-label-md text-label-md shadow-soft-focus"><span class="material-symbols-outlined text-[18px]">psychology</span>
+                            Deep Learning</span>
+<span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-full font-label-md text-label-md shadow-soft-focus"><span class="material-symbols-outlined text-[18px]">settings</span>
+                            Machine Learning</span>
+<span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-full font-label-md text-label-md shadow-soft-focus"><span class="material-symbols-outlined text-[18px]">visibility</span>
+                            Computer Vision</span>
+</div><div class="pt-8 flex flex-wrap gap-4 items-center">
+<a class="flex items-center gap-2 px-6 py-3 bg-primary text-on-primary rounded hover:bg-secondary transition-colors duration-300 shadow-sm font-label-md text-label-md" href="contact.html">
+<span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span>
+                            Email Me
+                        </a>
+<a class="flex items-center gap-2 px-4 py-3 text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-md text-label-md" href="tel:+60164059835">
+<span class="material-symbols-outlined text-[20px]" data-icon="call">call</span>+60 16 405 9835</a>
+<div class="h-6 w-px bg-outline-variant hidden sm:block"></div>
+<div class="flex gap-4">
+<a aria-label="LinkedIn" class="text-on-surface-variant hover:text-secondary transition-colors" href="https://www.linkedin.com/in/leonardo-chan-475402231" target="_blank">
+<svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg>
+</a>
+<a aria-label="GitHub" class="text-on-surface-variant hover:text-secondary transition-colors" href="https://github.com/leonardochan1234" target="_blank">
+<svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path></svg>
+</a>
+</div>
+</div>
+<!-- CTA Group -->
+<div class="flex flex-wrap items-center gap-4 mt-6">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded hover:bg-secondary transition-all duration-300 shadow-soft-focus hover:shadow-[0_0_25px_0_rgba(0,106,97,0.2)] flex items-center gap-2 group" onclick="window.location.href='technical.html'">
+                            View Projects
+                            <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right: Portrait Visual -->
+<div class="md:col-span-5 relative mt-12 md:mt-0">
+<div class="relative w-full aspect-[4/5] max-w-md mx-auto md:ml-auto md:mr-0"><!-- Decorative background element -->
+<div class="absolute inset-0 bg-surface-container translate-x-4 translate-y-4 rounded-lg -z-10"></div>
+<!-- Image Container -->
+<div class="w-full h-full rounded-lg overflow-hidden shadow-soft-focus">
+<img alt="Chan Kar Wai - Professional Headshot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtMbpe5Lx81X6jz4bN5uKszo0REYuvNWgtDSjrgdfNoyE0HRxJl4ongn4xZyRad8d_vzYBEsbJeDhhAxHvPH6_HXPLsRHKuKE0IoWuHWnYGBz04aCq57oheeukxxA_IsxvqphtoOq_0KdIZuRcPioUrAOrUib6fU-J3qJ7o_An3BIUoqSRww_mwc_uwda5EraEk6x1gNrzKizChouH98zX2m8FEhqiDTsv51mM2gfvCDodLjSWoi6qipUwIyY4Kp40TXbUJKC70HdR0cE">
+</div></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-gap bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto gap-8">
+<div class="font-headline-md text-headline-md text-primary dark:text-inverse-primary opacity-100 hover:opacity-70 transition-opacity">
+                Chan Kar Wai</div>
+<nav class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary font-body-md text-body-md transition-colors opacity-100 hover:opacity-70 transition-opacity" href="https://www.linkedin.com/in/leonardo-chan-475402231" target="_blank">LinkedIn</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary font-body-md text-body-md transition-colors opacity-100 hover:opacity-70 transition-opacity" href="https://github.com/leonardochan1234" target="_blank">GitHub</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary font-body-md text-body-md transition-colors opacity-100 hover:opacity-70 transition-opacity" href="contact.html">Email</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary font-body-md text-body-md transition-colors opacity-100 hover:opacity-70 transition-opacity" href="#">Privacy Policy</a>
+</nav>
+<div class="text-on-surface-variant font-body-md text-body-md text-sm">
+                © 2024 Graduate Portfolio. Built with precision.
+            </div>
+</div>
+</footer>
+</body></html>
